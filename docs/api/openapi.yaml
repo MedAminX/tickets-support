@@ -1,0 +1,149 @@
+
+openapi: 3.0.3
+
+info:
+  title: Gestion des tickets d'incident
+  version: 1.0.0
+  description: API de gestion des tickets de support informatique
+
+paths:
+
+  /tickets:
+    post:
+      summary: Ouvrir un ticket et déterminer sa priorité (US-01)
+      operationId: ouvrirTicket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DemandeTicket'
+      responses:
+        "201":
+          description: Ticket créé avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        "400":
+          description: Demande refusée par une règle métier
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+
+  /tickets/{numero}:
+    get:
+      summary: Consulter l'état d'avancement d'un ticket (US-02)
+      operationId: consulterTicket
+      parameters:
+        - name: numero
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "101"
+      responses:
+        "200":
+          description: Ticket récupéré avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        "400":
+          description: >-
+            Consultation refusée si une règle d'accès confirmée par le client
+            l'interdit. La règle exacte reste à confirmer (QO-04).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+
+  /tickets/{numero}/resolution:
+    post:
+      summary: Marquer un ticket comme résolu (US-08)
+      operationId: marquerTicketResolu
+      parameters:
+        - name: numero
+          in: path
+          required: true
+          schema:
+            type: string
+          example: "108"
+      responses:
+        "200":
+          description: Ticket marqué comme résolu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+        "400":
+          description: >-
+            Opération refusée si une règle de transition ou d'autorisation
+            confirmée par le client l'interdit. Les conditions exactes restent
+            à confirmer (QO-07 et QO-23).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+
+components:
+
+  schemas:
+
+    DemandeTicket:
+      type: object
+      properties:
+        impact:
+          type: string
+          description: Impact choisi par l'employé
+          example: Tout un service bloqué
+        numeroInventaire:
+          type: string
+          nullable: true
+          description: Numéro d'inventaire de l'équipement concerné
+          example: INV-0123
+
+    Ticket:
+      type: object
+      properties:
+        numero:
+          type: string
+          example: "108"
+        impact:
+          type: string
+          example: Tout un service bloqué
+        priorite:
+          type: string
+          enum:
+            - urgente
+            - normale
+            - basse
+          example: urgente
+        dateOuverture:
+          type: string
+          format: date-time
+          example: "2026-11-30T13:00:00+01:00"
+        dateEcheance:
+          type: string
+          format: date-time
+          example: "2026-11-30T17:00:00+01:00"
+        dateResolution:
+          type: string
+          format: date-time
+          nullable: true
+          example: "2026-11-30T16:00:00+01:00"
+        statut:
+          type: string
+          description: Valeur à préciser après résolution de QO-07
+        numeroInventaire:
+          type: string
+          nullable: true
+          example: INV-0123
+
+    Erreur:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Les étudiants ne peuvent pas ouvrir directement un ticket.
