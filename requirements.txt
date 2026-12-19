@@ -1,0 +1,26 @@
+# Dépendances directes du TP4 (API FastAPI + tests pytest)
+# Versions épinglées, alignées sur l'environnement de référence du TP4
+# (reservation-salles) pour un résultat identique en local et en CI.
+# SQLite vient de la bibliothèque standard : aucun paquet supplémentaire.
+fastapi==0.165.0
+pytest==9.2.0
+httpx2==2.16.2
+
+# Dépendances transitives, épinglées aux mêmes versions partout
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+h11==0.16.0
+httpcore2==2.16.2
+idna==3.20
+iniconfig==2.3.1
+opentelemetry-api==1.45.2
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+starlette==1.10.0
+truststore==0.10.5
+typing-inspection==0.4.5
+typing_extensions==4.16.0
