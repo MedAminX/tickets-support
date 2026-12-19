@@ -76,19 +76,19 @@ Situation : les employés « Employé A » (service quelconque), « Employé S �
 
 ## Critères d'acceptation
 
-- [ ] Étant donné que l'Employé A est du personnel de l'université, quand il ouvre un ticket avec l'impact « tout un service bloqué » et sans équipement, alors le ticket est enregistré immédiatement avec un numéro, l'impact choisi, et la priorité urgente. *(exemple 1 ; RM-01, RM-02, RM-03, RM-11)*
-- [ ] Étant donné que l'équipement INV-0456 n'a jamais eu de ticket, quand l'Employé A ouvre un ticket « un seul poste bloqué » avec le numéro INV-0456, alors le ticket enregistre ce numéro d'inventaire et sa priorité est normale. *(exemple 2 ; RM-03, RM-11)*
-- [ ] Étant donné l'Employé A, quand il ouvre un ticket avec l'impact « gêne ou demande » et sans équipement, alors la priorité est basse. *(exemple 3 ; RM-11)*
-- [ ] Étant donné que l'Employé S est de la scolarité, quand il ouvre un ticket « un seul poste bloqué », alors la priorité est urgente. *(exemple 4 ; RM-19)*
-- [ ] Étant donné que l'Employé D est de la direction, quand il ouvre un ticket « tout un service bloqué », alors la priorité reste urgente. *(exemple 6 ; RM-19, RM-10)*
-- [ ] Étant donné qu'un ticket a été résolu le 2 mars sur INV-0123, quand l'Employé A ouvre le 31 mars un ticket « gêne ou demande » sur INV-0123, alors la priorité est normale ; et s'il l'ouvre le 1er avril, alors la priorité est basse. *(exemples 7 et 8 ; RM-20)*
-- [ ] Étant donné qu'un ticket a été résolu le 2 mars sur INV-0123, quand l'Employé S ouvre le 31 mars un ticket « gêne ou demande » sur INV-0123, alors la priorité est normale (une seule hausse) et non urgente. *(exemple 9 ; RM-21)*
-- [ ] Étant donné qu'un ticket urgent est ouvert le lundi à 15h00, alors son échéance est le mardi à 10h00 ; et s'il est ouvert le lundi à 13h00, alors son échéance est le lundi à 17h00. *(exemples 15 et 16 ; RM-14 à RM-16)*
-- [ ] Étant donné qu'un ticket urgent est ouvert le samedi à 10h00, quand l'échéance est calculée, alors elle est le lundi à 12h00. *(exemple 18 ; RM-17)*
-- [ ] Étant donné qu'un ticket urgent est ouvert le mardi à 12h30, quand l'échéance est calculée, alors elle est le mardi à 17h00. *(exemple 19 ; RM-17)*
-- [ ] Étant donné qu'un ticket de priorité normale est ouvert le mercredi à 10h00, alors son échéance est le vendredi à 10h00 ; et qu'un ticket de priorité basse est ouvert le jeudi à 14h00, alors son échéance est le jeudi suivant à 14h00. *(exemples 22 et 23 ; RM-14)*
-- [ ] Étant donné que l'Employé S ouvre le lundi à 8h00 un ticket « gêne ou demande », quand l'échéance est calculée, alors la priorité utilisée est normale et l'échéance est le mardi à 17h00. *(exemple 24 ; RM-19 puis RM-14)*
-- [ ] Étant donné qu'une personne qui n'est pas du personnel (un étudiant) tente d'ouvrir un ticket, alors l'ouverture est refusée. *(exemple 11 ; RM-04 — mécanisme d'identification : voir QO-04)*
+- [x] Étant donné que l'Employé A est du personnel de l'université, quand il ouvre un ticket avec l'impact « tout un service bloqué » et sans équipement, alors le ticket est enregistré immédiatement avec un numéro, l'impact choisi, et la priorité urgente. *(exemple 1 ; RM-01, RM-02, RM-03, RM-11)*
+- [x] Étant donné que l'équipement INV-0456 n'a jamais eu de ticket, quand l'Employé A ouvre un ticket « un seul poste bloqué » avec le numéro INV-0456, alors le ticket enregistre ce numéro d'inventaire et sa priorité est normale. *(exemple 2 ; RM-03, RM-11)*
+- [x] Étant donné l'Employé A, quand il ouvre un ticket avec l'impact « gêne ou demande » et sans équipement, alors la priorité est basse. *(exemple 3 ; RM-11)*
+- [x] Étant donné que l'Employé S est de la scolarité, quand il ouvre un ticket « un seul poste bloqué », alors la priorité est urgente. *(exemple 4 ; RM-19)*
+- [x] Étant donné que l'Employé D est de la direction, quand il ouvre un ticket « tout un service bloqué », alors la priorité reste urgente. *(exemple 6 ; RM-19, RM-10)*
+- [x] Étant donné qu'un ticket a été résolu le 2 mars sur INV-0123, quand l'Employé A ouvre le 31 mars un ticket « gêne ou demande » sur INV-0123, alors la priorité est normale ; et s'il l'ouvre le 1er avril, alors la priorité est basse. *(exemples 7 et 8 ; RM-20)*
+- [x] Étant donné qu'un ticket a été résolu le 2 mars sur INV-0123, quand l'Employé S ouvre le 31 mars un ticket « gêne ou demande » sur INV-0123, alors la priorité est normale (une seule hausse) et non urgente. *(exemple 9 ; RM-21)*
+- [x] Étant donné qu'un ticket urgent est ouvert le lundi à 15h00, alors son échéance est le mardi à 10h00 ; et s'il est ouvert le lundi à 13h00, alors son échéance est le lundi à 17h00. *(exemples 15 et 16 ; RM-14 à RM-16)*
+- [x] Étant donné qu'un ticket urgent est ouvert le samedi à 10h00, quand l'échéance est calculée, alors elle est le lundi à 12h00. *(exemple 18 ; RM-17)*
+- [x] Étant donné qu'un ticket urgent est ouvert le mardi à 12h30, quand l'échéance est calculée, alors elle est le mardi à 17h00. *(exemple 19 ; RM-17)*
+- [x] Étant donné qu'un ticket de priorité normale est ouvert le mercredi à 10h00, alors son échéance est le vendredi à 10h00 ; et qu'un ticket de priorité basse est ouvert le jeudi à 14h00, alors son échéance est le jeudi suivant à 14h00. *(exemples 22 et 23 ; RM-14)*
+- [x] Étant donné que l'Employé S ouvre le lundi à 8h00 un ticket « gêne ou demande », quand l'échéance est calculée, alors la priorité utilisée est normale et l'échéance est le mardi à 17h00. *(exemple 24 ; RM-19 puis RM-14)*
+- [x] Étant donné qu'une personne qui n'est pas du personnel (un étudiant) tente d'ouvrir un ticket, alors l'ouverture est refusée. *(exemple 11 ; RM-04 — mécanisme d'identification : voir QO-04)*
 
 ## Décisions confirmées utilisées par cette story
 
